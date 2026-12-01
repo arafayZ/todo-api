@@ -8,4 +8,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - run: echo "Hello from GitHub Actions"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+
+      - run: python -m py_compile app.py

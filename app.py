@@ -4,8 +4,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-
-return "Branch A and Branch B say hi"
+    return "Branch A and Branch B say hi"
 
 if __name__ == "__main__":
-app.run(port=5000)
+    app.run(port=5000)
