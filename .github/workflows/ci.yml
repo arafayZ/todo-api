@@ -6,6 +6,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      APP_ENV: ci
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,3 +21,9 @@ jobs:
       - run: pip install -r requirements.txt
 
       - run: python -m py_compile app.py
+
+      - run: echo "Running in $APP_ENV"
+
+      - run: echo "Secret is configured"
+        env:
+          TOKEN: ${{ secrets.DEMO_TOKEN }}
